@@ -1,6 +1,6 @@
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
-import { Category } from '../categories/Сategory';
+import { Category } from '../categories/Category';
 
 @Entity('products')
 export class Product {

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { Category } from 'orm/entities/categories/Сategory';
 import { getRepository } from 'typeorm';
 
+import { Category } from 'orm/entities/categories/Category';
 import { CustomError } from 'utils/response/custom-error/CustomError';
 export const list = async (req: Request, res: Response, next: NextFunction) => {
   const repository = getRepository(Category);

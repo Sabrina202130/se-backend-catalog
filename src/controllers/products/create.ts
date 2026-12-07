@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { Category } from 'orm/entities/categories/Сategory';
 import { getRepository } from 'typeorm';
 
+import { Category } from 'orm/entities/categories/Category';
 import { Product } from 'orm/entities/products/Product';
 import { CustomError } from 'utils/response/custom-error/CustomError';
 
