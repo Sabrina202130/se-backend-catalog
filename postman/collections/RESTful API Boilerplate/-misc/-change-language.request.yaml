@@ -1,0 +1,12 @@
+$kind: http-request
+name: /change-language
+url: '{{baseUrl}}/misc/change-language'
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept-Language: sl-SI
+body:
+  type: urlencoded
+  content:
+    language: sl-SI
+order: 1000

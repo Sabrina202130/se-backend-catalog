@@ -1,4 +1,81 @@
-# SE backend boilerplate (Express · TypeORM · PostgreSQL · TypeScript)
+# Каталог товарів: розширення backend-boilerplate
+
+Лабораторно-практична робота №5. Проєкт розширено сутностями **Category** та **Product** (Express · TypeORM · PostgreSQL · TypeScript) і повним CRUD REST API.
+
+## Сутності та зв'язки
+
+**Category** (таблиця `categories`)
+
+| Поле        | Тип     | Обмеження                     |
+| ----------- | ------- | ----------------------------- |
+| id          | integer | первинний ключ, автоінкремент |
+| name        | varchar | унікальне, обов'язкове        |
+| description | varchar | необов'язкове                 |
+
+**Product** (таблиця `products`)
+
+| Поле       | Тип           | Обмеження                                                |
+| ---------- | ------------- | -------------------------------------------------------- |
+| id         | integer       | первинний ключ, автоінкремент                            |
+| name       | varchar       | обов'язкове                                              |
+| price      | decimal(10,2) | обов'язкове                                              |
+| categoryId | integer       | зовнішній ключ на `categories.id` (`ON DELETE SET NULL`) |
+
+**Зв'язок:** `Category 1 — N Product`. В одній категорії може бути багато товарів, а кожен товар належить одній категорії (`@OneToMany` у Category, `@ManyToOne` у Product).
+
+Таблиці створені міграцією `AddCatalog` (`src/orm/migrations`).
+
+## API ендпоінти
+
+Усі ендпоінти мають префікс `/v1` і вимагають JWT-токен (`Authorization: Bearer <token>`), який видає `POST /v1/auth/login`.
+
+**Categories**
+
+| Метод  | Ендпоінт             | Опис                              |
+| ------ | -------------------- | --------------------------------- |
+| GET    | `/v1/categories`     | список категорій разом з товарами |
+| GET    | `/v1/categories/:id` | одна категорія з товарами         |
+| POST   | `/v1/categories`     | створити категорію                |
+| PATCH  | `/v1/categories/:id` | оновити категорію                 |
+| DELETE | `/v1/categories/:id` | видалити категорію                |
+
+**Products**
+
+| Метод  | Ендпоінт           | Опис                                                 |
+| ------ | ------------------ | ---------------------------------------------------- |
+| GET    | `/v1/products`     | список товарів разом з категорією                    |
+| GET    | `/v1/products/:id` | один товар з категорією                              |
+| POST   | `/v1/products`     | створити товар (тіло: `name`, `price`, `categoryId`) |
+| PATCH  | `/v1/products/:id` | оновити товар                                        |
+| DELETE | `/v1/products/:id` | видалити товар                                       |
+
+Дані зі зв'язаних таблиць повертаються вкладено (join через `relations` у TypeORM): товар містить об'єкт `category`, а категорія містить масив `products`.
+
+## Скріншоти
+
+### Структура БД
+
+![Таблиці в базі даних](docs/db-tables.png)
+
+### Створення категорії та товару
+
+![POST /categories](docs/post-category.png)
+![POST /products](docs/post-product.png)
+
+### Отримання даних зі зв'язаних таблиць (join)
+
+![GET /products](docs/get-products.png)
+![GET /products/:id](docs/get-product-by-id.png)
+![GET /categories](docs/get-categories.png)
+
+### Оновлення та видалення
+
+![PATCH /products/:id](docs/patch-product.png)
+![DELETE /products/:id](docs/delete-product.png)
+
+---
+
+(далі оригінальний README проєкту)# SE backend boilerplate (Express · TypeORM · PostgreSQL · TypeScript)
 
 REST API з JWT-авторизацією й ролями: бекенд для лабораторних курсу «Конструювання програмного забезпечення». Це форк [mkosir/typeorm-express-typescript](https://github.com/mkosir/typeorm-express-typescript) з виправленнями для навчання й Windows (див. [«Чим відрізняється від оригіналу»](#11-чим-відрізняється-від-оригіналу)). Фронтенд до нього: [se-frontend-boilerplate](https://github.com/University-of-Intelligent-Technologies/se-frontend-boilerplate).
 

@@ -1,0 +1,11 @@
+$kind: collection
+variables:
+  - key: json_web_token_160b
+    secret: true
+    disabled: false
+auth:
+  - id: d50d4ec9-de60-444a-b23f-da3b3ebd8ada
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: '{{json_web_token_160b}}'

@@ -1,0 +1,14 @@
+$kind: http-request
+name: /register
+url: '{{baseUrl}}/register'
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept-Language: '{{language}}'
+body:
+  type: urlencoded
+  content:
+    email: admin1@admin.com
+    password: admin
+    passwordConfirm: admin
+order: 2000
