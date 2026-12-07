@@ -1,0 +1,20 @@
+$kind: http-request
+name: /login
+url: '{{baseUrl}}/login'
+method: POST
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept-Language: '{{language}}'
+body:
+  type: urlencoded
+  content:
+    email: admin@admin.com
+    password: pass1
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = JSON.parse(responseBody);
+
+      postman.setEnvironmentVariable("token", jsonData.data);
+    language: text/javascript
+order: 1000

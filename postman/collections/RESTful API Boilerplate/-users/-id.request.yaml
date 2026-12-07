@@ -1,0 +1,12 @@
+$kind: http-request
+name: /:id
+url: '{{baseUrl}}/users/3'
+method: GET
+headers:
+  Content-Type: application/x-www-form-urlencoded
+  Accept-Language: sl-SI
+  Authorization: '{{token}}'
+body:
+  type: urlencoded
+settings: {}
+order: 2000

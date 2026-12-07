@@ -1,0 +1,7 @@
+$kind: http-request
+url: '{{baseUrl}}/products'
+method: POST
+body:
+  type: json
+  content: '{ "name": "iPhone", "price": 999, "categoryId": 1 }'
+order: 2000

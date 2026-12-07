@@ -1,0 +1,12 @@
+# Use this workspace to collaborate
+workspace:
+  id: b8ee4e6b-6d15-49d2-8807-e53a381801ae
+
+cloudResources:
+  collections:
+    ../postman/collections/RESTful API Boilerplate: f2099286-1e14-4a46-a7be-a1429b49c3b8
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
